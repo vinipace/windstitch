@@ -29,6 +29,29 @@ describe('styled', () => {
       expect(screen.getByRole('button')).toBeInTheDocument();
     });
 
+    it('should not forward camelCase variant props to the DOM', () => {
+      const errorSpy = jest
+        .spyOn(console, 'error')
+        .mockImplementation(() => {});
+      try {
+        const RawButton = w.button(defaultClassName, {
+          variants: {
+            textColor: { primary: 'text-primary-500' },
+            isActive: (yes: boolean) => (yes ? 'active' : ''),
+          },
+          defaultProps: { textColor: 'primary' } as any,
+        });
+
+        render(<RawButton textColor="primary" isActive />);
+        const button = screen.getByRole('button');
+        expect(button).not.toHaveAttribute('textColor');
+        expect(button).not.toHaveAttribute('isActive');
+        expect(errorSpy).not.toHaveBeenCalled();
+      } finally {
+        errorSpy.mockRestore();
+      }
+    });
+
     describe('if setting defaultProps', () => {
       it('should forward it to the component', () => {
         const RawButton = w.button(defaultClassName, {

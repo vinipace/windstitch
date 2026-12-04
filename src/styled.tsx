@@ -15,29 +15,28 @@ export const styled: W.Styled = function(
     defaultVariants,
   }
 ) {
-  const overrideVariantProps = variants
-    ? Object.fromEntries(Object.keys(variants).map(key => [key, undefined]))
-    : {};
-  const overrideTransientProps =
-    transient && variants
-      ? Object.fromEntries(
-          Object.keys(variants)
-            .filter(key => transient.includes(key))
-            .map(key => [key, undefined])
-        )
-      : {};
+  // Variant props must not reach the DOM (tag) or, when transient, the
+  // wrapped component. Delete the keys instead of overriding them with
+  // `undefined`: React warns about unknown camelCase props even when undefined.
+  const variantKeys = variants ? Object.keys(variants) : [];
+  const transientKeys = transient
+    ? variantKeys.filter(key => transient.includes(key))
+    : [];
   const Component = <As extends ElementType>(
     { as: asProp, ...props }: W.StyledProps<As, any, any>,
     ref: any
   ): ReactElement<any, any> => {
     const Tag = (asProp || component) as ElementType;
     const isTag = typeof component === 'string';
+    const forwardedProps: Record<string, any> = { ...defaultProps, ...props };
+    const keysToRemove = isTag ? variantKeys : transientKeys;
+    for (let i = 0; i < keysToRemove.length; i++) {
+      delete forwardedProps[keysToRemove[i]];
+    }
+
     return (
       <Tag
-        {...defaultProps}
-        {...props}
-        // remove all variants props if the component is a tag name
-        {...(isTag ? overrideVariantProps : overrideTransientProps)}
+        {...forwardedProps}
         ref={isTag ? ref : undefined}
         className={
           evaluateClassName(
