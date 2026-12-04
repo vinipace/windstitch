@@ -70,7 +70,8 @@ const Th = w.th('', {
 });
 
 const Example = () => {
-  const { isDarkTheme } = useColorMode();
+  const { colorMode } = useColorMode();
+  const isDarkTheme = colorMode === 'dark';
   return (
     <div data-tailwind="true">
       <Container isDarkMode={isDarkTheme}>

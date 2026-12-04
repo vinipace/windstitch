@@ -1,8 +1,10 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/shadesOfPurple');
-const darkCodeTheme = require('prism-react-renderer/themes/shadesOfPurple');
+const { themes } = require('prism-react-renderer');
+
+const lightCodeTheme = themes.shadesOfPurple;
+const darkCodeTheme = themes.shadesOfPurple;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -11,7 +13,11 @@ const config = {
   url: 'https://your-docusaurus-test-site.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   favicon: 'img/favicon.ico',
   organizationName: 'facebook', // Usually your GitHub org/user name.
   projectName: 'docusaurus', // Usually your repo name.
@@ -61,6 +67,8 @@ const config = {
       prism: {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,
+        // prism-react-renderer v2 no longer bundles bash by default
+        additionalLanguages: ['bash'],
       },
     }),
 };

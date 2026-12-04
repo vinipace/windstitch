@@ -57,7 +57,8 @@ function Feature({
 }
 
 function HomepageBestFeatures() {
-  const { isDarkTheme } = useColorMode();
+  const { colorMode } = useColorMode();
+  const isDarkTheme = colorMode === 'dark';
 
   return (
     <div

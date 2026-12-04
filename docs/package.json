@@ -16,24 +16,26 @@
     "generate:css": "postcss src/css/index.css -o dist/styles.generated.css"
   },
   "dependencies": {
-    "@docusaurus/core": "2.0.0-beta.18",
-    "@docusaurus/preset-classic": "2.0.0-beta.18",
-    "@mdx-js/react": "^1.6.22",
-    "clsx": "^1.1.1",
-    "prism-react-renderer": "^1.3.1",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "^3.1.1",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "windstitch": "^0.2.0"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "2.0.0-beta.18",
-    "@tsconfig/docusaurus": "^1.0.5",
-    "autoprefixer": "^10.4.4",
-    "cssnano": "^5.1.7",
-    "postcss": "^8.4.12",
-    "postcss-cli": "^9.1.0",
-    "tailwindcss": "^3.0.24",
-    "typescript": "^4.6.3"
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/react": "^18.3.32",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^7.1.9",
+    "postcss": "^8.5.34",
+    "postcss-cli": "^11.0.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.9.3"
   },
   "browserslist": {
     "production": [
@@ -46,5 +48,14 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "engines": {
+    "node": ">=20.0"
+  },
+  "resolutions": {
+    "**/serialize-javascript": "^7.1.5",
+    "**/tinypool": "^2.2.0",
+    "**/websocket-driver": "^0.8.3",
+    "**/uuid": "^11.1.1"
   }
 }
