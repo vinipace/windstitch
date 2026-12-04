@@ -27,7 +27,7 @@ const Text = w.p(``, {
     },
   },
   defaultVariants: {
-    variant: 'base',
+    theme: 'base',
     weight: 'normal',
     size: 'base',
   },
@@ -53,7 +53,7 @@ const Text = w.p(``, {
 const Texts = (
   <article>
     <Text theme="h1" /> {/* <p class="font-bold text-8xl" */}
-    <Text theme="base" /> {/* <p class="text-8xl font-base"*/}
+    <Text theme="base" /> {/* <p class="font-normal text-base" */}
     <Text theme="h1" weight="normal" /> {/* <p class="font-normal text-8xl" */}
     <Text theme="h1" size="base" /> {/* <p class="text-base font-bold"*/}
   </article>

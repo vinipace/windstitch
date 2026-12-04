@@ -23,8 +23,7 @@ const config = {
       ({
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          editUrl: 'https://github.com/vinpac/windstitch/tree/main/docs/docs',
+          editUrl: 'https://github.com/vinipace/windstitch/tree/main/docs/',
         },
         theme: {
           customCss: require.resolve('./dist/styles.generated.css'),
@@ -50,7 +49,7 @@ const config = {
             label: 'Docs',
           },
           {
-            href: 'https://github.com/vinpac/windstitch',
+            href: 'https://github.com/vinipace/windstitch',
             label: 'GitHub',
             position: 'right',
           },

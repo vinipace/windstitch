@@ -1,4 +1,4 @@
-![Windstitch](https://github.com/vinpac/windstitch/blob/main/docs/static/img/banner.jpg?raw=true)
+![Windstitch](https://github.com/vinipace/windstitch/blob/main/docs/static/img/banner.jpg?raw=true)
 
 # Windstitch
 
@@ -6,7 +6,7 @@ Windstitch is a **1.4kB**, Simple Styling Library that helps you set **when** a 
 
 By providing Powerful Types through forward declarations, Windstitch aims to be simple yet powerful by limiting itself to be a organizer API, letting Tailwind handle the styling part.
 
-![Usage](https://github.com/vinpac/windstitch/blob/main/docs/static/img/example.gif?raw=true)
+![Usage](https://github.com/vinipace/windstitch/blob/main/docs/static/img/example.gif?raw=true)
 
 # Install
 
