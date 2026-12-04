@@ -1,0 +1,9 @@
+{
+  // Type-checks the tests, including the tsd `expectType` assertions
+  "extends": "./tsconfig.json",
+  "include": ["src", "test", "vitest.setup.ts"],
+  "compilerOptions": {
+    "rootDir": ".",
+    "types": ["vitest/globals"]
+  }
+}
