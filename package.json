@@ -1,6 +1,10 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinipace/windstitch.git"
+  },
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
   "files": [
