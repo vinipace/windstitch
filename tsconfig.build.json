@@ -1,0 +1,9 @@
+{
+  // Emits the per-module .d.ts files into dist/ (JS is bundled by tsup)
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist"
+  }
+}

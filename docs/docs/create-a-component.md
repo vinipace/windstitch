@@ -2,6 +2,8 @@
 sidebar_position: 3
 ---
 
+import Example from './installation-example.tsx';
+
 # Create a component
 
 You can either create a component using a **tag** or using **another component**.
@@ -72,9 +74,7 @@ Finally, render the component.
 
 :::
 
-<Preview>
-  <Button />
-</Preview>
+<Example />
 
 ### Adding `displayName`
 

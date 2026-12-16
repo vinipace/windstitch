@@ -8,16 +8,16 @@ type EvaluateProps<Variants extends VariantsRecord> = {
   [Prop in keyof Variants]: Variants[Prop] extends Record<string, string>
     ? keyof Variants[Prop]
     : Variants[Prop] extends (...args: any) => any
-    ? Parameters<Variants[Prop]>[0]
-    : never;
+      ? Parameters<Variants[Prop]>[0]
+      : never;
 };
 
 type EvaluateRecordProps<Variants extends VariantsRecord> = {
   [Prop in keyof Variants]: Variants[Prop] extends Record<string, string>
     ? keyof Variants[Prop]
     : Variants[Prop] extends (arg: any) => any
-    ? any
-    : never;
+      ? any
+      : never;
 };
 
 /**
@@ -38,7 +38,7 @@ type CreateOptionalProps<Props, DefaultVariants> = Partial<
 
 type EvaluatePropsWithDefaultVariants<
   Variants extends VariantsRecord,
-  DefaultVariants
+  DefaultVariants,
 > = Omit<EvaluateProps<Variants>, keyof DefaultVariants> &
   CreateOptionalProps<EvaluateProps<Variants>, DefaultVariants>;
 
@@ -56,17 +56,13 @@ export type VariantsRecord = Record<
 
 export type CompoundVariants<
   Variants extends VariantsRecord,
-  Keys extends keyof Variants = keyof Variants
-> = Partial<
-  {
+  Keys extends keyof Variants = keyof Variants,
+> = Partial<{
+  [k in Keys]: keyof Variants[k];
+}> & {
+  defaultTo?: Partial<{
     [k in Keys]: keyof Variants[k];
-  }
-> & {
-  defaultTo?: Partial<
-    {
-      [k in Keys]: keyof Variants[k];
-    }
-  >;
+  }>;
   class?: string;
 };
 
@@ -76,7 +72,7 @@ export type CompoundVariants<
 export interface ComponentConfig<
   Variants extends VariantsRecord,
   DefaultVariants,
-  DefaultAs extends ElementType
+  DefaultAs extends ElementType,
 > {
   className?: string;
   variants?: Variants;
@@ -105,7 +101,7 @@ type GetDefaultVariants<Variants extends VariantsRecord> = Partial<
 export interface Component<
   DefaultAs extends ElementType,
   Variants extends VariantsRecord,
-  DefaultVariants
+  DefaultVariants,
 > {
   <As extends ElementType = DefaultAs>(
     props: StyledProps<As, Variants, DefaultVariants>
@@ -126,17 +122,14 @@ type ToIntrinsicElementIfPossible<As> = As extends keyof JSX.IntrinsicElements
 /**
  * Extract Props from a W.Component
  */
-export type Infer<T> = T extends Component<
-  infer DefaultAs,
-  infer Variants,
-  infer DefaultVariants
->
-  ? StyledProps<DefaultAs, Variants, DefaultVariants>
-  : InferAnyComponentProps<T>;
+export type Infer<T> =
+  T extends Component<infer DefaultAs, infer Variants, infer DefaultVariants>
+    ? StyledProps<DefaultAs, Variants, DefaultVariants>
+    : InferAnyComponentProps<T>;
 
 type GetPropsWithoutVariantsKeys<
   As extends ElementType,
-  Variants extends VariantsRecord
+  Variants extends VariantsRecord,
 > = Omit<
   InferAnyComponentProps<ToIntrinsicElementIfPossible<As>>,
   keyof Variants | 'as'
@@ -170,7 +163,7 @@ type GetPropsWithoutVariantsKeys<
 export type StyledProps<
   As extends ElementType,
   Variants extends VariantsRecord,
-  DefaultVariants
+  DefaultVariants,
 > = { as?: As } & GetPropsWithoutVariantsKeys<As, Variants> &
   EvaluatePropsWithDefaultVariants<Variants, DefaultVariants>;
 
@@ -182,7 +175,7 @@ interface StyledFunction {
   <
     DefaultAs extends ElementType,
     Variants extends VariantsRecord = {},
-    DefaultVariants extends GetDefaultVariants<Variants> = {}
+    DefaultVariants extends GetDefaultVariants<Variants> = {},
   >(
     component: DefaultAs,
     config: ComponentConfig<Variants, DefaultVariants, DefaultAs>
@@ -196,14 +189,13 @@ interface StyledFunction {
  *   styled.a('text-sm', { variants: { ... } })
  *   styled.a('text-sm')
  */
-export type Styled = StyledFunction &
-  {
-    [DefaultAs in keyof JSX.IntrinsicElements]: StyledTagFunction<DefaultAs>;
-  };
+export type Styled = StyledFunction & {
+  [DefaultAs in keyof JSX.IntrinsicElements]: StyledTagFunction<DefaultAs>;
+};
 
 export type StyledTagFunction<DefaultAs extends keyof JSX.IntrinsicElements> = <
   Variants extends VariantsRecord = {},
-  DefaultVariants extends GetDefaultVariants<Variants> = {}
+  DefaultVariants extends GetDefaultVariants<Variants> = {},
 >(
   cx: string,
   config?: Omit<
@@ -217,7 +209,7 @@ export type StyledTagFunction<DefaultAs extends keyof JSX.IntrinsicElements> = <
  */
 export interface ClassNameFactorConfig<
   Variants extends VariantsRecord,
-  DefaultVariants
+  DefaultVariants,
 > {
   className?: string;
   variants: Variants;
@@ -228,7 +220,7 @@ export interface ClassNameFactorConfig<
 export type ClassNameFactor = {
   <
     Variants extends VariantsRecord,
-    DefaultVariants extends Partial<EvaluateRecordProps<Variants>>
+    DefaultVariants extends Partial<EvaluateRecordProps<Variants>>,
   >(
     config: ClassNameFactorConfig<Variants, DefaultVariants>
   ): (

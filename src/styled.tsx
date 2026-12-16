@@ -4,7 +4,7 @@ import { domElements } from './constants';
 import * as W from './types';
 import { evaluateClassName } from './utils';
 
-export const styled: W.Styled = function(
+export const styled: W.Styled = function (
   component,
   {
     className: defaultClassName,

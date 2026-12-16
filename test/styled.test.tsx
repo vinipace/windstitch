@@ -30,9 +30,7 @@ describe('styled', () => {
     });
 
     it('should not forward camelCase variant props to the DOM', () => {
-      const errorSpy = jest
-        .spyOn(console, 'error')
-        .mockImplementation(() => {});
+      const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       try {
         const RawButton = w.button(defaultClassName, {
           variants: {
@@ -118,12 +116,9 @@ describe('styled', () => {
       });
 
       const assertClassNames = (expectedClassNames: string[]) => {
-        expect(
-          screen
-            .getByRole('button')
-            .className.split(' ')
-            .sort()
-        ).toEqual(expectedClassNames.sort());
+        expect(screen.getByRole('button').className.split(' ').sort()).toEqual(
+          expectedClassNames.sort()
+        );
       };
 
       it('should render with right className', () => {
@@ -230,8 +225,7 @@ describe('styled', () => {
       type Props = W.Infer<typeof Button>;
       expectType<true>(
         {} as Props['onClick'] extends
-          | React.MouseEventHandler<HTMLButtonElement>
-          | undefined
+          React.MouseEventHandler<HTMLButtonElement> | undefined
           ? true
           : false
       );
